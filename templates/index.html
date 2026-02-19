@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuroScout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <div>
+                <div class="wordmark">
+                    <span class="wordmark-euro">Euro</span><span class="wordmark-scout">Scout</span>
+                </div>
+                <p class="header-sub">European destination finder for solo female travelers</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- CHAT SECTION -->
+        <section id="chat-section" class="chat-section" aria-label="Preference conversation">
+            <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+
+            <div class="chat-input-row">
+                <textarea
+                    id="chat-input"
+                    class="chat-input"
+                    placeholder="Tell me about your dream European trip..."
+                    rows="2"
+                    aria-label="Your message"
+                    autocomplete="off"
+                ></textarea>
+                <button id="send-btn" class="btn btn-primary" aria-label="Send message">
+                    <i data-lucide="send" aria-hidden="true"></i>
+                    <span>Send</span>
+                </button>
+            </div>
+
+            <p id="chat-error" class="chat-error" role="alert" aria-live="assertive" hidden></p>
+        </section>
+
+        <!-- LOADING STATE -->
+        <section id="loading-section" class="loading-section" hidden aria-label="Generating recommendations">
+            <div class="loading-inner">
+                <div class="loading-spinner" aria-hidden="true"></div>
+                <p class="loading-text">Analysing your preferences and scouting European cities...</p>
+            </div>
+        </section>
+
+        <!-- RESULTS SECTION -->
+        <section id="results-section" class="results-section" hidden aria-label="City recommendations">
+            <div class="results-header">
+                <div>
+                    <h2 class="results-title">Your destinations</h2>
+                    <p id="recommendation-reasoning" class="results-subtitle"></p>
+                </div>
+                <button id="start-over-btn" class="btn btn-ghost">
+                    <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                    <span>Start over</span>
+                </button>
+            </div>
+
+            <div id="city-grid" class="city-grid" role="list"></div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        EuroScout &middot; Powered by Claude
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
